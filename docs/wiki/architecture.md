@@ -24,6 +24,7 @@ Referința inițială a fost `~/CuStraini/custraini-frontend`, care rămâne ind
 | Landing, pagini publice și SEO            | `app/`, `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`         |
 | Navigație și huburi de secțiune            | `components/Navigation.tsx`, `components/SectionHub.tsx`, paginile din `app/` |
 | Ilustrații statice pentru ghiduri          | `public/guides/`, copiate în standalone de `scripts/start.mjs` și `Dockerfile` |
+| Articole Ghiduri                           | `content/guides/`, `app/ghiduri/[slug]/`, `components/guides/`, `lib/guides.ts` |
 | Wizard și rezultat                        | `components/Calculator.tsx`, `components/Result.tsx`                |
 | Validarea pașilor și reluarea progresului | `lib/validation.ts`, `lib/calculatorWizard.ts`                      |
 | Formula bateriei                          | `lib/batteryCalculator.ts`                                          |
@@ -55,6 +56,21 @@ Pagini publice: `/`, `/calculatoare`, `/calculator-baterie`, `/ghiduri`,
 `/confidentialitate`, `/termeni`. Huburile de categorie sunt puncte de navigare;
 nu pretind că articolele, calculatoarele sau analiza de ofertă care nu există sunt
 deja disponibile.
+
+## Articole Ghiduri
+
+Articolele sunt module TypeScript cu blocuri tipizate, păstrate în repository și
+înregistrate explicit în `content/guides/index.ts`. Nu există CMS, parser Markdown/MDX,
+dependențe noi sau tabele în baza de date. Un modul poate conține paragrafe, heading-uri
+H2/H3, liste, imagini cu legende, tabele, casete, surse, întrebări frecvente, legături
+către calculatoare și slug-uri pentru articole similare.
+
+`app/ghiduri/[slug]/` generează static numai slug-urile înregistrate. Template-ul construiește
+metadata și canonical per articol, Open Graph de tip article, JSON-LD Article și
+BreadcrumbList, precum și cuprinsul din heading-urile corpului. `app/sitemap.ts` adaugă
+articolele înregistrate cu data ultimei actualizări. Timpul de citire este o estimare de
+200 de cuvinte pe minut. Registrul rămâne gol până la redactarea și verificarea surselor;
+fixture-ul de test nu este importat în conținutul aplicației.
 
 Admin: `/admin/login`, `/admin`, `/admin/leads`, `/admin/leads/[id]`.
 

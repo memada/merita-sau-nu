@@ -135,3 +135,20 @@ React 18 rămâne păstrat; Next 16 avertizează că suportul va fi eliminat în
 - `git diff --check` și formatarea Prettier țintită: trecute. Docker Desktop nu
   avea daemonul pornit; imaginea Docker nu a fost construită. Pornirea standalone
   și livrarea asset-urilor publice au fost verificate prin suita E2E.
+
+## Template articole Ghiduri — 2 decembrie 2026
+
+- Articolele folosesc module TypeScript cu blocuri tipizate; registrul public rămâne
+  gol. Nu au fost adăugate articole, dependențe, tabele DB sau modificări în package
+  manifests.
+- `npm run typecheck`, testele unitare dedicate (5/5) și build-ul cu registrul gol:
+  trecute în copia temporară izolată cu Node 24. Build-ul generează `/ghiduri/[slug]`
+  numai pentru articolele declarate în registru.
+- Playwright Chrome cu registrul gol: 12 teste trecute, 2 teste ale template-ului
+  sărite deoarece fixture-ul nu este publicat.
+- Pentru randarea template-ului, două fixture-uri temporare au fost înregistrate numai
+  în copia izolată. Build-ul lor a trecut, iar testul articolului a trecut 2/2 pe mobil
+  și desktop; verifică metadata, canonical, Open Graph, JSON-LD, cuprinsul, blocurile,
+  imaginile, tabelul responsive și linkurile.
+- `git diff --check` și Prettier țintit: trecute. Modificările locale din `next-env.d.ts`
+  au rămas neatinse.

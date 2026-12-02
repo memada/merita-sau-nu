@@ -195,6 +195,14 @@ unui conținut verificat; pagina trimite către calculatorul de baterie, catalog
 calculatoare și criteriile de verificare a ofertelor. Asset-urile din `public/` sunt
 copiate în output-ul standalone atât de `npm start`, cât și de imaginea Docker.
 
+Template-ul de articole folosește module TypeScript tipizate în `content/guides/`, fără
+CMS sau dependențe Markdown/MDX. Fiecare articol înregistrat generează ruta
+`/ghiduri/[slug]`, metadata individuală, date structurate Article/BreadcrumbList și
+intrarea proprie în sitemap. Heading-urile H2/H3 generează automat cuprinsul, iar timpul
+de citire este estimat la 200 de cuvinte pe minut. Registrul este gol; fixture-ul din
+`tests/fixtures/guides/` este folosit doar pentru teste. Pașii de publicare sunt în
+[content/guides/README.md](content/guides/README.md).
+
 ## Deploy DigitalOcean
 
 Configurația finală și toate comenzile sunt în:

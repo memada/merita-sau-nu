@@ -2,6 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Icon from '../../components/Icon';
+import { GUIDE_CATEGORIES } from '../../content/guides/categories';
+import { guideArticles } from '../../content/guides';
+import { getGuideCategory } from '../../lib/guides';
 import styles from './guides.module.css';
 
 export const metadata: Metadata = {
@@ -17,78 +20,12 @@ export const metadata: Metadata = {
   },
 };
 
-type GuideCategory = {
-  id: string;
-  title: string;
-  description: string;
-  detail: string;
-  image: string;
-  imageAlt: string;
-  action?: { href: string; label: string };
-};
-
-type FeaturedArticle = {
-  title: string;
-  summary: string;
-  category: string;
-  href: string;
-  image: string;
-  imageAlt: string;
-};
-
-const categories: GuideCategory[] = [
-  {
-    id: 'panouri-fotovoltaice',
-    title: 'Panouri fotovoltaice',
-    description: 'Puterea sistemului, acoperișul și producția de energie.',
-    detail:
-      'Aici vei găsi explicații despre alegerea puterii potrivite, orientarea și umbrirea acoperișului, producția estimată și pașii de planificare a unui sistem.',
-    image: '/guides/solar-panels.svg',
-    imageAlt: 'Ilustrație cu panouri fotovoltaice montate pe acoperiș și soarele pe cer',
-    action: { href: '/calculatoare', label: 'Vezi instrumentele disponibile' },
-  },
-  {
-    id: 'baterii',
-    title: 'Baterii',
-    description: 'Capacitate, utilizare, backup și durata de viață.',
-    detail:
-      'Ghidurile despre baterii vor explica diferența dintre capacitatea nominală și cea utilizabilă, puterea de încărcare, funcția de backup și condițiile în care o baterie poate avea sens.',
-    image: '/guides/home-battery.svg',
-    imageAlt: 'Ilustrație cu o baterie pentru locuință și un simbol de energie',
-    action: { href: '/calculator-baterie', label: 'Deschide calculatorul bateriei' },
-  },
-  {
-    id: 'costuri-si-economii',
-    title: 'Costuri și economii',
-    description: 'Investiția, autoconsumul și ipotezele de amortizare.',
-    detail:
-      'Vom separa costurile inițiale de cheltuielile recurente și vom explica modul în care autoconsumul, energia injectată și ipotezele de calcul influențează o estimare de economie.',
-    image: '/guides/costs-savings.svg',
-    imageAlt: 'Ilustrație cu un grafic de economii și monede',
-    action: { href: '/calculatoare', label: 'Vezi instrumentele disponibile' },
-  },
-  {
-    id: 'echipamente-si-oferte',
-    title: 'Echipamente și oferte',
-    description: 'Panouri, invertoare, garanții și lucrări incluse.',
-    detail:
-      'Această categorie va ajuta la citirea specificațiilor, verificarea compatibilității dintre componente și înțelegerea garanțiilor și a lucrărilor care trebuie să apară într-o ofertă.',
-    image: '/guides/equipment-offer.svg',
-    imageAlt: 'Ilustrație cu echipamente fotovoltaice și o ofertă cu elemente bifate',
-    action: { href: '/verifica-oferta', label: 'Vezi criteriile de verificare' },
-  },
-  {
-    id: 'mentenanta-si-optimizare',
-    title: 'Mentenanță și optimizare',
-    description: 'Monitorizare, verificări și funcționarea sistemului.',
-    detail:
-      'Vom organiza recomandări despre monitorizarea producției, verificările periodice, depistarea problemelor uzuale și evaluarea unei extinderi a sistemului.',
-    image: '/guides/maintenance.svg',
-    imageAlt: 'Ilustrație cu o unealtă de mentenanță lângă un panou fotovoltaic',
-  },
-];
-
-const featuredArticles: FeaturedArticle[] = [];
+const categories = GUIDE_CATEGORIES;
+const featuredArticles = [...guideArticles].sort(
+  (first, second) =>
+    Number(Boolean(second.featured)) - Number(Boolean(first.featured)) ||
+    second.publishedAt.localeCompare(first.publishedAt),
+);
 
 export default function GhiduriPage() {
   return (
@@ -187,26 +124,36 @@ export default function GhiduriPage() {
           <h2 id="category-details-title">Subiecte explicate pe înțelesul tău</h2>
         </div>
         <div className={styles.detailList}>
-          {categories.map((category, index) => (
-            <article
-              id={category.id}
-              className={styles.detailRow}
-              key={category.id}
-              aria-labelledby={`${category.id}-title`}
-            >
-              <span className={styles.detailNumber}>0{index + 1}</span>
-              <div className={styles.detailCopy}>
-                <h3 id={`${category.id}-title`}>{category.title}</h3>
-                <p>{category.detail}</p>
-                {category.action && (
-                  <Link className={styles.detailAction} href={category.action.href}>
-                    {category.action.label} <Icon name="arrow" size={15} />
-                  </Link>
-                )}
-              </div>
-              <span className={styles.detailStatus}>Articole în pregătire</span>
-            </article>
-          ))}
+          {categories.map((category, index) => {
+            const articleCount = guideArticles.filter(
+              (article) => article.categoryId === category.id,
+            ).length;
+
+            return (
+              <article
+                id={category.id}
+                className={styles.detailRow}
+                key={category.id}
+                aria-labelledby={`${category.id}-title`}
+              >
+                <span className={styles.detailNumber}>0{index + 1}</span>
+                <div className={styles.detailCopy}>
+                  <h3 id={`${category.id}-title`}>{category.title}</h3>
+                  <p>{category.detail}</p>
+                  {'action' in category && category.action && (
+                    <Link className={styles.detailAction} href={category.action.href}>
+                      {category.action.label} <Icon name="arrow" size={15} />
+                    </Link>
+                  )}
+                </div>
+                <span className={styles.detailStatus}>
+                  {articleCount === 0
+                    ? 'Articole în pregătire'
+                    : `${articleCount} ${articleCount === 1 ? 'articol publicat' : 'articole publicate'}`}
+                </span>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -221,19 +168,23 @@ export default function GhiduriPage() {
         {featuredArticles.length > 0 ? (
           <div className={styles.articleGrid}>
             {featuredArticles.map((article) => (
-              <Link className={styles.articleCard} href={article.href} key={article.href}>
+              <Link
+                className={styles.articleCard}
+                href={`/ghiduri/${article.slug}`}
+                key={article.slug}
+              >
                 <Image
-                  src={article.image}
-                  alt={article.imageAlt}
-                  width={720}
-                  height={450}
+                  src={article.coverImage.src}
+                  alt={article.coverImage.alt}
+                  width={article.coverImage.width}
+                  height={article.coverImage.height}
                   sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
                   className={styles.articleImage}
                 />
                 <div className={styles.articleBody}>
-                  <span>{article.category}</span>
+                  <span>{getGuideCategory(article.categoryId)?.title}</span>
                   <h3>{article.title}</h3>
-                  <p>{article.summary}</p>
+                  <p>{article.introduction}</p>
                   <strong>
                     Citește articolul <Icon name="arrow" size={15} />
                   </strong>

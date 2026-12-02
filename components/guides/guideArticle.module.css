@@ -1,0 +1,530 @@
+.page {
+  max-width: 1200px;
+  padding-top: 20px;
+  padding-bottom: 96px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 32px;
+  color: #788477;
+  font-size: 12px;
+}
+
+.breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs span {
+  color: var(--ink);
+}
+
+.article {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.articleHeader {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.category {
+  display: inline-flex;
+  padding: 6px 11px;
+  border: 1px solid #dfe6d9;
+  border-radius: 999px;
+  background: #f0f4eb;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.articleHeader h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(2.2rem, 5.2vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(18px, 2.2vw, 23px);
+  line-height: 1.5;
+}
+
+.introduction {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 22px 0 25px;
+  color: #68736d;
+  font-size: 12px;
+}
+
+.metadata span + span::before {
+  margin-right: 18px;
+  color: #a6aea5;
+  content: '•';
+}
+
+.coverFigure,
+.bodyFigure {
+  margin: 0;
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--green-soft);
+}
+
+.coverFigure figcaption,
+.bodyFigure figcaption {
+  margin-top: 8px;
+  color: #788477;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.keyPoints {
+  max-width: 820px;
+  margin: 30px auto 42px;
+  padding: 22px 26px;
+  border: 1px solid #dfe6d9;
+  border-radius: 18px;
+  background: #f2f5ee;
+}
+
+.keyPoints h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.keyPoints ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: #49594f;
+  font-size: 14px;
+}
+
+.readingLayout {
+  display: grid;
+  grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(26px, 5vw, 64px);
+}
+
+.toc {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.toc details {
+  padding: 17px 18px;
+}
+
+.toc summary {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toc nav {
+  margin-top: 14px;
+}
+
+.toc ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  color: #5d6c61;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.toc li a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc .tocSubheading {
+  padding-left: 12px;
+}
+
+.articleColumn {
+  min-width: 0;
+}
+
+.articleBody {
+  color: #35473c;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.articleBody > h2 {
+  margin: 44px 0 14px;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  scroll-margin-top: 24px;
+}
+
+.articleBody > h3 {
+  margin: 30px 0 10px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  scroll-margin-top: 24px;
+}
+
+.articleBody > p,
+.articleBody > ul,
+.articleBody > ol {
+  margin: 0 0 18px;
+  color: #59675e;
+}
+
+.articleBody > ul,
+.articleBody > ol {
+  padding-left: 24px;
+}
+
+.articleBody li + li {
+  margin-top: 7px;
+}
+
+.bodyFigure {
+  margin: 28px 0;
+}
+
+.bodyFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.tableScroller {
+  max-width: 100%;
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overscroll-behavior-inline: contain;
+}
+
+.tableScroller:focus-visible {
+  outline: 3px solid #a4b781;
+  outline-offset: 3px;
+}
+
+.tableScroller table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  color: #4a5b50;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tableScroller caption {
+  padding: 12px 14px;
+  color: var(--ink);
+  font-weight: 650;
+  text-align: left;
+}
+
+.tableScroller th,
+.tableScroller td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableScroller thead th {
+  background: #f2f5ee;
+  color: var(--ink);
+}
+
+.callout {
+  margin: 24px 0;
+  padding: 18px 20px;
+  border: 1px solid #cbd9c3;
+  border-left: 4px solid #76986c;
+  border-radius: 12px;
+  background: #f2f6ee;
+}
+
+.warning {
+  border-color: #e7d6a8;
+  border-left-color: #b68228;
+  background: #fbf7eb;
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.callout p {
+  margin: 0;
+  color: #5e6c63;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.calculators,
+.sources,
+.faq,
+.related {
+  margin-top: 44px;
+}
+
+.calculators h2,
+.sources h2,
+.faq h2,
+.related h2 {
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.calculatorGrid,
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.calculatorCard,
+.relatedCard {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  transition:
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.calculatorCard:hover,
+.relatedCard:hover {
+  transform: translateY(-2px);
+  border-color: #9eb395;
+}
+
+.calculatorCard > span,
+.relatedCard > strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.calculatorCard p {
+  margin: 8px 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.calculatorCard > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.sources ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+  color: #647168;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sources a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.externalMark {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+.faqList {
+  border-top: 1px solid var(--line);
+}
+
+.faqList details {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.faqList summary {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.faqList p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.relatedCard {
+  display: block;
+  overflow: hidden;
+  padding: 0 0 16px;
+}
+
+.relatedCard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.relatedCard > span {
+  display: block;
+  margin: 13px 15px 7px;
+  color: #72816e;
+  font-size: 11px;
+}
+
+.relatedCard > strong {
+  margin: 0 15px;
+  line-height: 1.45;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 40px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.backLink svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 12px;
+    padding-bottom: 64px;
+  }
+
+  .breadcrumbs {
+    gap: 6px;
+    margin-bottom: 24px;
+    font-size: 11px;
+  }
+
+  .articleHeader h1 {
+    margin-top: 15px;
+  }
+
+  .metadata {
+    gap: 7px 12px;
+    font-size: 11px;
+  }
+
+  .metadata span + span::before {
+    margin-right: 12px;
+  }
+
+  .coverImage {
+    border-radius: 14px;
+  }
+
+  .keyPoints {
+    margin: 24px 0 30px;
+    padding: 18px;
+  }
+
+  .readingLayout {
+    display: block;
+  }
+
+  .toc {
+    position: static;
+    max-height: none;
+    margin-bottom: 28px;
+  }
+
+  .toc details:not([open]) {
+    padding-bottom: 17px;
+  }
+
+  .articleBody {
+    font-size: 15px;
+  }
+
+  .articleBody > h2 {
+    margin-top: 36px;
+  }
+
+  .calculatorGrid,
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculatorCard,
+  .relatedCard {
+    transition: none;
+  }
+
+  .calculatorCard:hover,
+  .relatedCard:hover {
+    transform: none;
+  }
+}
