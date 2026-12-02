@@ -174,6 +174,21 @@ rezultatele și confirmările sunt noindex. Schimbarea domeniului cere rebuild �
 actualizarea ENV runtime. Nu activa cache public pentru API, admin sau răspunsuri
 personalizate.
 
+## Navigație și secțiuni publice
+
+Headerul oferă acces la `/calculatoare`, `/ghiduri`, `/comparatii`, `/prosumator`
+și `/verifica-oferta`. Meniul de calculatoare include și linkul către
+`/calculator-baterie`; URL-ul calculatorului existent rămâne neschimbat. Pe mobil,
+meniul se deschide compact, iar submeniul calculatoarelor poate fi extins separat.
+Pagina activă este evidențiată. Rădăcina HTML declară comportamentul smooth pentru
+ca Next.js să gestioneze separat derularea la tranzițiile între rute.
+
+Huburile de categorii explică scopul secțiunilor și disting instrumentul disponibil
+de cele care nu sunt încă implementate. Verificarea ofertelor descrie criteriile
+vizate, dar nu acceptă upload și nu analizează automat documente. Sitemap-ul include
+huburile publice; `/rezultat`, `/multumim` și adminul își păstrează regulile actuale
+de neindexare.
+
 ## Deploy DigitalOcean
 
 Configurația finală și toate comenzile sunt în:

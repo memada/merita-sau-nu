@@ -22,6 +22,7 @@ Referința inițială a fost `~/CuStraini/custraini-frontend`, care rămâne ind
 | Zonă                                      | Fișiere importante                                                  |
 | ----------------------------------------- | ------------------------------------------------------------------- |
 | Landing, pagini publice și SEO            | `app/`, `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`         |
+| Navigație și huburi de secțiune            | `components/Navigation.tsx`, `components/SectionHub.tsx`, paginile din `app/` |
 | Wizard și rezultat                        | `components/Calculator.tsx`, `components/Result.tsx`                |
 | Validarea pașilor și reluarea progresului | `lib/validation.ts`, `lib/calculatorWizard.ts`                      |
 | Formula bateriei                          | `lib/batteryCalculator.ts`                                          |
@@ -48,8 +49,18 @@ flowchart LR
     H --> I[Transmitere manuală către furnizori]
 ```
 
-Pagini: `/`, `/calculator-baterie`, `/rezultat`, `/multumim`, `/confidentialitate`,
-`/termeni`, `/admin/login`, `/admin`, `/admin/leads`, `/admin/leads/[id]`.
+Pagini publice: `/`, `/calculatoare`, `/calculator-baterie`, `/ghiduri`,
+`/comparatii`, `/prosumator`, `/verifica-oferta`, `/rezultat`, `/multumim`,
+`/confidentialitate`, `/termeni`. Huburile de categorie sunt puncte de navigare;
+nu pretind că articolele, calculatoarele sau analiza de ofertă care nu există sunt
+deja disponibile.
+
+Admin: `/admin/login`, `/admin`, `/admin/leads`, `/admin/leads/[id]`.
+
+Headerul oferă linkuri directe spre huburile principale, dropdown pentru calculatorul
+de baterie și CTA-ul `/verifica-oferta`. Meniul mobil folosește un panou compact;
+pagina curentă este evidențiată. Sitemap-ul public include huburile noi, fără
+rezultat, confirmare sau rute private.
 
 ## Calculator
 

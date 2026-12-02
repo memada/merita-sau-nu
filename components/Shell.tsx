@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import AnalyticsPreferences from './AnalyticsPreferences';
+import Navigation from './Navigation';
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Merită sau Nu, pagina principală">
@@ -16,14 +17,7 @@ export function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Brand />
-        <nav aria-label="Navigație principală">
-          <a className="nav-about" href="/#cum-functioneaza">
-            Cum funcționează
-          </a>
-          <Link className="button small secondary" href="/calculator-baterie">
-            Calculator baterie <Icon name="arrow" size={16} />
-          </Link>
-        </nav>
+        <Navigation />
       </div>
     </header>
   );
@@ -34,7 +28,12 @@ export function Footer() {
       <div className="container">
         <div className="footer-row">
           <Brand />
-          <div>
+          <div className="footer-links">
+            <Link href="/calculatoare">Calculatoare</Link>
+            <Link href="/ghiduri">Ghiduri</Link>
+            <Link href="/comparatii">Comparații</Link>
+            <Link href="/prosumator">Prosumator</Link>
+            <Link href="/verifica-oferta">Verifică oferta</Link>
             <Link href="/confidentialitate">Confidențialitate</Link>
             <Link href="/termeni">Termeni</Link>
             <AnalyticsPreferences />

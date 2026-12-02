@@ -87,3 +87,36 @@ React 18 rămâne păstrat; Next 16 avertizează că suportul va fi eliminat în
   rămâne read-only și păstrează failure dacă lista nu converge.
 - README și wiki actualizate. Modificarea nu a fost încă verificată printr-o
   execuție reală DOCR; logul primit arată deploy/health reușite înainte de timeout.
+
+## Navigație și huburi publice — 2 decembrie 2026
+
+- `git diff --check`: trecut. Verificarea Prettier pentru componentele, paginile și
+  testul E2E nou adăugate: trecută. Verificarea completă Prettier a raportat
+  diferențe de formatare în 101 fișiere; nu a fost aplicată formatarea globală.
+- Dependențele au fost instalate într-o copie temporară izolată, fără `.env`, baze de
+  date sau artefacte. `npm run typecheck`: trecut.
+- `APP_URL=http://localhost:3002 npm run build`: trecut; compilare, TypeScript și
+  generarea paginilor au terminat cu succes.
+- `npm test`: 50/60 teste trecute. Cele 10 eșecuri țin de facilități Linux indisponibile
+  în Windows-ul folosit la verificare: creare symlink, `jq`/`flock` pentru scripturile
+  shell de backup și cleanup. Testele acestea nu au fost modificate.
+- Playwright Chrome: 10/10 teste E2E trecute pe mobil și desktop, cu DB temporară.
+  Include fluxul existent calculator → lead → admin și noul test de meniu, CTA,
+  submeniu, linkuri de header/footer, pagină activă și overflow mobil. PATH-ul copiei
+  temporare a inclus OpenSSL-ul deja instalat cu Git for Windows pentru HTTPS local.
+- Manifestul de rute produs de compilare include toate paginile publice noi și
+  păstrate. Verificarea statică a destinațiilor din meniu, footer și huburi a găsit
+  rute pentru toate linkurile. `git diff --check` și verificarea formatării țintite
+  au trecut.
+- Serverul local existent pe portul 3002 a răspuns HTTP 500; nu a fost repornit.
+  Build-ul și testele browser au folosit copia temporară izolată.
+
+## Avertisment scroll Next.js — 2 decembrie 2026
+
+- CSS-ul setează `scroll-behavior: smooth`; rădăcina HTML a fost actualizată cu
+  `data-scroll-behavior="smooth"`, conform opțiunii Next.js 16 pentru tranzițiile
+  de rută. Modificarea elimină avertismentul de dezvoltare fără să dezactiveze
+  derularea smooth pentru navigarea din pagină.
+- Typecheck-ul și build-ul au trecut în copia temporară izolată. Testul de
+  navigație în Next.js dev a trecut pe mobil și desktop; avertismentul de scroll
+  nu a mai apărut în log.

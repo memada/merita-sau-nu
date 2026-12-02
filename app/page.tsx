@@ -176,9 +176,9 @@ export default function Home() {
             <h2>Ai deja o ofertă?</h2>
             <p>În curând vei putea verifica dacă oferta include toate componentele importante.</p>
           </div>
-          <button className="button secondary" disabled>
-            În curând <Icon name="clock" size={18} />
-          </button>
+          <Link className="button secondary" href="/verifica-oferta">
+            Află ce verificăm <Icon name="arrow" size={18} />
+          </Link>
         </div>
       </section>
     </main>
