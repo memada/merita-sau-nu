@@ -120,3 +120,18 @@ React 18 rămâne păstrat; Next 16 avertizează că suportul va fi eliminat în
 - Typecheck-ul și build-ul au trecut în copia temporară izolată. Testul de
   navigație în Next.js dev a trecut pe mobil și desktop; avertismentul de scroll
   nu a mai apărut în log.
+
+## Hub Ghiduri — 2 decembrie 2026
+
+- `/ghiduri` include cinci categorii, ilustrații SVG locale, un empty state pentru
+  articole și legături către calculatoarele existente și verificarea ofertelor.
+  Categoriile duc la secțiuni de pe pagină; nu au fost create rute goale.
+- `npm run typecheck` și `APP_URL=http://localhost:3002 npm run build`: trecute
+  în copia temporară izolată cu Node 24; `/ghiduri` este generată static. Next 16
+  afișează avertismentul existent pentru React 18.
+- Playwright Chrome: 12/12 teste trecute, mobil și desktop. Verifică imaginile
+  încărcate, linkurile către rutele existente, overflow-ul și absența erorilor în
+  consolă, împreună cu fluxurile E2E existente.
+- `git diff --check` și formatarea Prettier țintită: trecute. Docker Desktop nu
+  avea daemonul pornit; imaginea Docker nu a fost construită. Pornirea standalone
+  și livrarea asset-urilor publice au fost verificate prin suita E2E.

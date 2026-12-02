@@ -7,6 +7,9 @@ if (!existsSync(entry)) {
   process.exit(1);
 }
 cpSync('.next/static', '.next/standalone/.next/static', { recursive: true });
+if (existsSync('public')) {
+  cpSync('public', '.next/standalone/public', { recursive: true });
+}
 const url = process.env.DATABASE_URL || 'file:./data/leads.sqlite';
 const database = url.startsWith('file:') ? `file:${resolve(url.slice(5))}` : url;
 const child = spawn(process.execPath, [entry], {

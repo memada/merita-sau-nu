@@ -189,6 +189,12 @@ vizate, dar nu acceptă upload și nu analizează automat documente. Sitemap-ul 
 huburile publice; `/rezultat`, `/multumim` și adminul își păstrează regulile actuale
 de neindexare.
 
+Pagina `/ghiduri` prezintă cinci categorii cu ilustrații SVG locale și legături către
+secțiunile lor de pe aceeași pagină. Lista de articole rămâne goală până la publicarea
+unui conținut verificat; pagina trimite către calculatorul de baterie, catalogul de
+calculatoare și criteriile de verificare a ofertelor. Asset-urile din `public/` sunt
+copiate în output-ul standalone atât de `npm start`, cât și de imaginea Docker.
+
 ## Deploy DigitalOcean
 
 Configurația finală și toate comenzile sunt în:

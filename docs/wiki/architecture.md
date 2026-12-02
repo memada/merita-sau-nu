@@ -23,6 +23,7 @@ Referința inițială a fost `~/CuStraini/custraini-frontend`, care rămâne ind
 | ----------------------------------------- | ------------------------------------------------------------------- |
 | Landing, pagini publice și SEO            | `app/`, `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`         |
 | Navigație și huburi de secțiune            | `components/Navigation.tsx`, `components/SectionHub.tsx`, paginile din `app/` |
+| Ilustrații statice pentru ghiduri          | `public/guides/`, copiate în standalone de `scripts/start.mjs` și `Dockerfile` |
 | Wizard și rezultat                        | `components/Calculator.tsx`, `components/Result.tsx`                |
 | Validarea pașilor și reluarea progresului | `lib/validation.ts`, `lib/calculatorWizard.ts`                      |
 | Formula bateriei                          | `lib/batteryCalculator.ts`                                          |

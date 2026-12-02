@@ -19,6 +19,7 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 DATABASE_URL=file:/app/data/leads.sqlite
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+COPY --from=builder --chown=node:node /app/public ./public
 COPY --chown=node:node db ./db
 COPY --chown=node:node scripts/db.mjs scripts/migrate.mjs scripts/backup.mjs scripts/retention.mjs scripts/production-config.mjs scripts/check-production-config.mjs ./scripts/
 COPY --chown=node:node docker-entrypoint.sh ./docker-entrypoint.sh
