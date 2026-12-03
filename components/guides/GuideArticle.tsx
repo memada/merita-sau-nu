@@ -143,6 +143,20 @@ export default function GuideArticlePage({
               </section>
             )}
 
+            <section className={styles.offerCta} aria-labelledby="offer-check-title">
+              <div>
+                <span className={styles.offerEyebrow}>ÎNAINTE SĂ ALEGI</span>
+                <h2 id="offer-check-title">Ai primit o ofertă? Verifică ce include.</h2>
+                <p>
+                  Consultă criteriile de comparare pentru echipamente, montaj și costuri. Analiza
+                  automată a documentelor nu este disponibilă momentan.
+                </p>
+              </div>
+              <Link className={styles.offerCtaLink} href="/verifica-oferta">
+                Vezi criteriile <Icon name="arrow" size={16} />
+              </Link>
+            </section>
+
             {article.sources.length > 0 && (
               <section className={styles.sources} aria-labelledby="sources-title">
                 <h2 id="sources-title">Surse și referințe</h2>

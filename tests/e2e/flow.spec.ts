@@ -1,6 +1,70 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 const origin = 'https://127.0.0.1:3102';
+test('guide article is available and fits desktop/mobile viewports', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto('/ghiduri/cat-costa-sistem-fotovoltaic-romania-2026');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Cât costă un sistem fotovoltaic în România în 2026?',
+      level: 1,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Prețuri orientative pentru sisteme de 3 kW, 5 kW și 10 kW',
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /Vezi criteriile/ })).toHaveAttribute(
+    'href',
+    '/verifica-oferta',
+  );
+  await expect(page.getByRole('link', { name: /Calculatorul bateriei/ })).toHaveAttribute(
+    'href',
+    '/calculator-baterie',
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/ghiduri\/cat-costa-sistem-fotovoltaic-romania-2026$/,
+  );
+  const structuredData = await page
+    .locator('script[type="application/ld+json"]')
+    .first()
+    .textContent();
+  expect(JSON.parse(structuredData || '{}')['@type']).toBe('Article');
+  const breadcrumbs = await page
+    .locator('script[type="application/ld+json"]')
+    .nth(1)
+    .textContent();
+  expect(JSON.parse(breadcrumbs || '{}')['@type']).toBe('BreadcrumbList');
+  const sourceLinks = page.locator('section[aria-labelledby="sources-title"] a');
+  expect(await sourceLinks.count()).toBe(9);
+  const sourceHrefs = await sourceLinks.evaluateAll((links) =>
+    links.map((link) => (link as HTMLAnchorElement).href),
+  );
+  for (const href of sourceHrefs) {
+    expect(href).toMatch(/^https:\/\//);
+  }
+
+  const articlePath = '/ghiduri/cat-costa-sistem-fotovoltaic-romania-2026';
+  const guideLink = page.getByRole('link', { name: /Cât costă un sistem fotovoltaic în România/ });
+  await page.goto('/ghiduri');
+  await expect(guideLink).toHaveAttribute('href', articlePath);
+  await page.goto('/ghiduri/panouri-fotovoltaice');
+  await expect(guideLink).toHaveAttribute('href', articlePath);
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain(articlePath);
+
+  await page.goto(articlePath);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  expect(errors).toEqual([]);
+});
+
 test('calculator → lead → protected admin → update → filtered CSV', async ({ page }, testInfo) => {
   await page.setExtraHTTPHeaders({
     'cf-connecting-ip': testInfo.project.name === 'mobile' ? '192.0.2.1' : '192.0.2.2',

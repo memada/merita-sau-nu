@@ -192,8 +192,9 @@ de neindexare.
 Pagina `/ghiduri` prezintă cinci categorii cu ilustrații SVG locale. Categoria
 `Panouri fotovoltaice` are pagina `/ghiduri/panouri-fotovoltaice`; celelalte categorii
 trimit în continuare la secțiunile lor de pe pagina principală. Lista de articole
-folosește registrul de conținut verificat și rămâne goală până la publicarea primelor
-materiale. Pagina de categorie trimite către calculatorul de baterie existent și către
+folosește registrul de conținut verificat. Primul articol publicat în registru este
+ghidul despre costul sistemelor fotovoltaice din România în 2026; prețurile publice din
+acesta sunt atribuite surselor și marcate cu data verificării. Pagina de categorie trimite către calculatorul de baterie existent și către
 criteriile de verificare a ofertelor; nu există încă un calculator de dimensionare
 fotovoltaică. Ruta categoriei este inclusă în sitemap. Asset-urile din `public/` sunt
 copiate în output-ul standalone atât de `npm start`, cât și de imaginea Docker.
@@ -202,9 +203,12 @@ Template-ul de articole folosește module TypeScript tipizate în `content/guide
 CMS sau dependențe Markdown/MDX. Fiecare articol înregistrat generează ruta
 `/ghiduri/[slug]`, metadata individuală, date structurate Article/BreadcrumbList și
 intrarea proprie în sitemap. Heading-urile H2/H3 generează automat cuprinsul, iar timpul
-de citire este estimat la 200 de cuvinte pe minut. Registrul este gol; fixture-ul din
-`tests/fixtures/guides/` este folosit doar pentru teste. Pașii de publicare sunt în
+de citire este estimat la 200 de cuvinte pe minut. Template-ul include și un link către
+criteriile de verificare a ofertelor, fără a sugera că analiza automată este disponibilă.
+Fixture-ul din `tests/fixtures/guides/` este folosit doar pentru teste. Pașii de publicare sunt în
 [content/guides/README.md](content/guides/README.md).
+Testul Playwright verifică ruta articolului, afișarea în hub, categorie și sitemap, metadatele,
+sursele și layoutul fără overflow în proiectele desktop și mobil.
 
 ## Deploy DigitalOcean
 

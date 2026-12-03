@@ -1,4 +1,5 @@
 import type { GuideArticle } from './types';
+import solarSystemCost2026 from './articles/cat-costa-sistem-fotovoltaic-2026';
 
-// Add reviewed articles here by importing their modules from ./articles/.
-export const guideArticles: GuideArticle[] = [];
+// Only reviewed, public articles belong in this registry.
+export const guideArticles: GuideArticle[] = [solarSystemCost2026];
