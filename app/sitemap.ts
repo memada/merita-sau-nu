@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/calculatoare',
     '/calculator-baterie',
     '/ghiduri',
+    '/ghiduri/panouri-fotovoltaice',
     '/comparatii',
     '/prosumator',
     '/verifica-oferta',

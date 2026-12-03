@@ -8,6 +8,20 @@ export function getGuideCategory(categoryId: GuideArticle['categoryId']) {
   return GUIDE_CATEGORIES.find((category) => category.id === categoryId);
 }
 
+/** The content registry is the public set; order category listings by latest update. */
+export function getGuideArticlesByCategory(
+  articles: readonly GuideArticle[],
+  categoryId: GuideArticle['categoryId'],
+): GuideArticle[] {
+  return articles
+    .filter((article) => article.categoryId === categoryId)
+    .sort(
+      (first, second) =>
+        second.updatedAt.localeCompare(first.updatedAt) ||
+        second.publishedAt.localeCompare(first.publishedAt),
+    );
+}
+
 export function prepareGuideBlocks(blocks: GuideBlock[]): PreparedGuideBlock[] {
   const usedIds = new Set<string>();
 

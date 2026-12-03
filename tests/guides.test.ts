@@ -6,6 +6,7 @@ import {
   createGuideMetadata,
   estimateGuideReadingMinutes,
   formatGuideDate,
+  getGuideArticlesByCategory,
   prepareGuideBlocks,
   serializeJsonLd,
 } from '../lib/guides';
@@ -61,4 +62,29 @@ test('article and breadcrumb JSON-LD contain canonical public URLs', () => {
 
 test('guide dates format consistently in Romanian', () => {
   assert.equal(formatGuideDate('2026-11-15'), '15 noiembrie 2026');
+});
+
+test('category article listings include only that category and sort by latest update', () => {
+  const olderSolarArticle = {
+    ...guideArticleTestFixture,
+    slug: 'panouri-articol-mai-vechi',
+    categoryId: 'panouri-fotovoltaice' as const,
+    updatedAt: '2026-11-18',
+  };
+  const newerSolarArticle = {
+    ...guideArticleTestFixture,
+    slug: 'panouri-articol-mai-nou',
+    categoryId: 'panouri-fotovoltaice' as const,
+    updatedAt: '2026-11-21',
+  };
+
+  const articles = getGuideArticlesByCategory(
+    [olderSolarArticle, guideArticleTestFixture, newerSolarArticle],
+    'panouri-fotovoltaice',
+  );
+
+  assert.deepEqual(
+    articles.map((article) => article.slug),
+    ['panouri-articol-mai-nou', 'panouri-articol-mai-vechi'],
+  );
 });

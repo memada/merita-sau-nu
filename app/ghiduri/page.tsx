@@ -91,7 +91,11 @@ export default function GhiduriPage() {
           {categories.map((category, index) => (
             <Link
               className={styles.categoryCard}
-              href={`/ghiduri#${category.id}`}
+              href={
+                category.id === 'panouri-fotovoltaice'
+                  ? '/ghiduri/panouri-fotovoltaice'
+                  : `/ghiduri#${category.id}`
+              }
               key={category.id}
               aria-label={`Explorează categoria ${category.title}`}
             >

@@ -189,10 +189,13 @@ vizate, dar nu acceptă upload și nu analizează automat documente. Sitemap-ul 
 huburile publice; `/rezultat`, `/multumim` și adminul își păstrează regulile actuale
 de neindexare.
 
-Pagina `/ghiduri` prezintă cinci categorii cu ilustrații SVG locale și legături către
-secțiunile lor de pe aceeași pagină. Lista de articole rămâne goală până la publicarea
-unui conținut verificat; pagina trimite către calculatorul de baterie, catalogul de
-calculatoare și criteriile de verificare a ofertelor. Asset-urile din `public/` sunt
+Pagina `/ghiduri` prezintă cinci categorii cu ilustrații SVG locale. Categoria
+`Panouri fotovoltaice` are pagina `/ghiduri/panouri-fotovoltaice`; celelalte categorii
+trimit în continuare la secțiunile lor de pe pagina principală. Lista de articole
+folosește registrul de conținut verificat și rămâne goală până la publicarea primelor
+materiale. Pagina de categorie trimite către calculatorul de baterie existent și către
+criteriile de verificare a ofertelor; nu există încă un calculator de dimensionare
+fotovoltaică. Ruta categoriei este inclusă în sitemap. Asset-urile din `public/` sunt
 copiate în output-ul standalone atât de `npm start`, cât și de imaginea Docker.
 
 Template-ul de articole folosește module TypeScript tipizate în `content/guides/`, fără

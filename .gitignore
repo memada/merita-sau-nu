@@ -15,3 +15,6 @@ artifacts/
 *.sqlite-wal
 *.sqlite-shm
 dist/
+
+# CodeGraph local index
+.codegraph/
